@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Flowcahart and UMLDIgram/">
+    <File Path="../../../OneDrive/Desktop/Flowchart and UML diagram.docx" />
+  </Folder>
   <Project Path="MinesweeperConsole/MinesweeperConsole.csproj" Id="a74ae7b8-2b13-4e35-a7b8-5b21c75bb1c2" />
   <Project Path="MinesweeperLibrary/MinesweeperLibrary.csproj" />
   <Project Path="MinesweeperTests/MinesweeperTests.csproj" Id="0d31efac-5d68-4969-a44a-ddb3d0cafeb3" />

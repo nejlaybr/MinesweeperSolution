@@ -3,7 +3,7 @@
  * Nejla Yber
  * CST-250
  * Interactive Console Minesweeper
- * Milestone 2
+ * Milestone 3
  */
 
 using MinesweeperLibrary.BusinessLogicLayer;
@@ -186,6 +186,49 @@ namespace MinesweeperTests
 
             Assert.True(result);
             Assert.Equal(0, board.Model.RewardsRemaining);
+        }
+    
+     // Tests that FloodFill reveals connected empty cells recursively.
+        [Fact]
+        public void TestFloodFillRevealsConnectedCells()
+        {
+            // Arrange
+            Board board = new Board(5);
+
+            // Place one bomb in the corner.
+            board.Model.Cells[0, 0].IsBomb = true;
+
+            // Count the neighboring bombs.
+            board.CountBombsNearby();
+
+            // Act
+            board.VisitCell(2, 2);
+
+            // Assert
+            Assert.True(board.Model.Cells[2, 2].IsVisited);
+            Assert.True(board.Model.Cells[1, 1].IsVisited);
+            Assert.False(board.Model.Cells[0, 0].IsVisited);
+        }
+
+        // Tests that FloodFill does not reveal flagged cells.
+        [Fact]
+        public void TestFloodFillDoesNotRevealFlaggedCell()
+        {
+            // Arrange
+            Board board = new Board(5);
+
+            board.Model.Cells[0, 0].IsBomb = true;
+            board.Model.Cells[4, 4].IsFlagged = true;
+
+            board.CountBombsNearby();
+
+            // Act
+            board.VisitCell(2, 2);
+
+            // Assert
+            Assert.True(board.Model.Cells[2, 2].IsVisited);
+            Assert.True(board.Model.Cells[4, 4].IsFlagged);
+            Assert.False(board.Model.Cells[4, 4].IsVisited);
         }
     }
 }

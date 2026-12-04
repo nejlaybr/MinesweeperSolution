@@ -3,7 +3,7 @@
  * Nejla Yber
  * CST-250
  * Interactive Console Minesweeper
- * Milestone 2
+ * Milestone 3
  */
 
 using System;
@@ -87,7 +87,7 @@ namespace MinesweeperConsole
                 Console.Write("Enter your choice: ");
 
                 // Read the player's choice.
-                string choice = Console.ReadLine();
+                string? choice = Console.ReadLine();
 
                 // Check whether the action is valid.
                 if (choice != "1" && choice != "2" && choice != "3")

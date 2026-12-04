@@ -2,7 +2,7 @@
  * Nejla Yber 
  * CST-250
  * Interactive Console Minesweeper
- * Milestone 2
+ * Milestone 3
  */
 
 using System;
@@ -156,7 +156,7 @@ namespace MinesweeperLibrary.BusinessLogicLayer
 
             // Marks the selected cell as a special reward.
             Model.Cells[row, column].HasSpecialReward = true;
-            
+
 
             //The player has no collected rewards at the start.
             Model.RewardsRemaining = 0;
@@ -191,11 +191,64 @@ namespace MinesweeperLibrary.BusinessLogicLayer
                 Model.RewardsRemaining++;
                 cell.HasSpecialReward = false;
             }
+            // Uses recursion to reveal connected empty cells.
+            if (cell.NumberOfBombNeighbors == 0)
+            {
+                FloodFill(row, column);
+            }
 
             // Checks whether the player has won the game.
             DetermineGameState();
 
             return true;
+        }
+
+        // Recursively reveals connected empty cells.
+        private void FloodFill(int row, int column)
+        {
+            // Checks all eight neighboring cells.
+            for (int r = row - 1; r <= row + 1; r++)
+            {
+                for (int c = column - 1; c <= column + 1; c++)
+                {
+                    // Skips the current cell.
+                    if (r == row && c == column)
+                    {
+                        continue;
+                    }
+
+                    // Makes sure the cell is inside the board.
+                    if (r < 0 || r >= Model.Size ||
+                        c < 0 || c >= Model.Size)
+                    {
+                        continue;
+                    }
+
+                    CellModel cell = Model.Cells[r, c];
+
+                    // Skips bombs, flagged cells, and visited cells.
+                    if (cell.IsBomb || cell.IsFlagged || cell.IsVisited)
+                    {
+                        continue;
+                    }
+
+                    // Reveals the neighboring cell.
+                    cell.IsVisited = true;
+
+                    // Collects a reward if the cell contains one.
+                    if (cell.HasSpecialReward)
+                    {
+                        Model.RewardsRemaining++;
+                        cell.HasSpecialReward = false;
+                    }
+
+                    // Continues recursively through empty cells.
+                    if (cell.NumberOfBombNeighbors == 0)
+                    {
+                        FloodFill(r, c);
+                    }
+                }
+            }
         }
 
         // Places a flag or removes an existing flag.
