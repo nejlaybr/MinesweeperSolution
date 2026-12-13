@@ -2,7 +2,7 @@
  * Nejla Yber 
  * CST-250
  * Interactive Console Minesweeper
- * Milestone 3
+ * Milestone 4
  */
 
 using System;
