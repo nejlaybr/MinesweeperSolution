@@ -3,7 +3,7 @@
  * Nejla Yber 
  * CST-250
  * Interactive Console Minesweeper
- * Milestone 4
+ * Milestone 5
  */
 
 using MinesweeperLibrary.BusinessLogicLayer;
@@ -24,6 +24,8 @@ namespace MinesweeperWinForms
     {
         // Stores the Minesweeper board
         private Board? board;
+        // Keeps game statistics while the application is running
+        private static List<GameStat> gameStats = new List<GameStat>();
         // Stores the selected board size
         private int boardSize;
         // Stores the selected difficulty level
@@ -175,6 +177,26 @@ namespace MinesweeperWinForms
                 lblScore.Text = "Score: " + score;
 
                 label1.Text = "Congratulations! You Won!";
+                // Opens Form3 to collect the winner's name 
+                using (Form3 winnerForm = new Form3())
+                {
+                    if (winnerForm.ShowDialog() == DialogResult.OK)
+                    {
+                        // Creates a game statistics record
+                        GameStat gameStat = new GameStat
+                        {
+                            Id = gameStats.Count + 1, Name = winnerForm.WinnerName, Score = score, GameTime = DateTime.Now
+                        };
+                        // Adds the winners information to the statistics list
+                        gameStats.Add(gameStat);
+
+                        // Opens the high scores window
+                        using (Form4 highScoresFrom = new Form4(gameStats))
+                        {
+                            highScoresFrom.ShowDialog();
+                        }
+                    }
+                }
             }
         }
         // Updates the burrons to show the current board information
@@ -292,8 +314,31 @@ namespace MinesweeperWinForms
                 // Dislays the final score
                 lblScore.Text = "Score: " + score;
                 label1.Text = "Congratulations! You Won!";
-            }
+                // Opens Form3 to collect the winner's name.
+                using (Form3 winnerForm = new Form3())
+                {
+                    if (winnerForm.ShowDialog() == DialogResult.OK)
+                    {
+                        // Creates a game statistics record.
+                        GameStat gameStat = new GameStat
+                        {
+                            Id = gameStats.Count + 1,
+                            Name = winnerForm.WinnerName,
+                            Score = score,
+                            GameTime = DateTime.Now
+                        };
 
+                        // Adds the winner's information to the statistics list.
+                        gameStats.Add(gameStat);
+
+                        // Opens the high scores window.
+                        using (Form4 highScoresForm = new Form4(gameStats))
+                        {
+                            highScoresForm.ShowDialog();
+                        }
+                    }
+                }
+            }
         }
         private void btnNewGame_Click(object sender, EventArgs e)
         {
@@ -308,8 +353,6 @@ namespace MinesweeperWinForms
             }
             this.Close();
         }
-
-
         private void lblBombsRemainig_Click(object sender, EventArgs e)
         {
 

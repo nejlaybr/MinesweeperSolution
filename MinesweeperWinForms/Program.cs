@@ -3,7 +3,7 @@
  * Nejla Yber 
  * CST-250
  * Interactive Console Minesweeper
- * Milestone 4
+ * Milestone 5
  */
 
 namespace MinesweeperWinForms
